@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFCF5">
+<meta name="description" content="一张配图的代价：高校公众号配图纠纷调查">
+<title>一张配图的代价｜高校公众号配图纠纷调查</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#FFFCF5;
+  --paper:#FFFFFF;
+  --ink:#232B33;
+  --ink2:#4C545E;
+  --ink3:#8A9099;
+  --coral:#F0603F;
+  --coral-soft:#FFE7DF;
+  --teal:#2C8C7E;
+  --teal-soft:#E1F1EC;
+  --yellow:#FFD058;
+  --line:#EEE7D9;
+  --serif:"Noto Serif SC",Georgia,"Songti SC","Source Han Serif SC",serif;
+  --sans:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+.wrap{max-width:560px;margin:0 auto;padding:0 22px}
+section{position:relative}
+
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--coral),var(--yellow));z-index:99;transition:width .12s linear}
+
+#mini{
+  position:fixed;top:0;left:0;right:0;z-index:98;
+  display:flex;align-items:center;gap:10px;
+  padding:12px 22px;font-size:12.5px;letter-spacing:.04em;
+  color:var(--ink2);background:rgba(255,252,245,.92);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(238,231,217,.9);
+  transform:translateY(-110%);transition:transform .35s ease;
+}
+#mini.on{transform:none}
+#mini b{color:var(--coral);font-weight:700}
+#mini span{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--ink3)}
+
+/* ===== 封面 ===== */
+.hero{
+  min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  padding:64px 22px 40px;max-width:560px;margin:0 auto;position:relative;
+}
+.kicker{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  font-size:12px;letter-spacing:.14em;color:var(--coral);
+  background:var(--coral-soft);padding:7px 14px;border-radius:100px;font-weight:500;
+}
+.kicker i{width:5px;height:5px;border-radius:50%;background:var(--coral);display:block}
+h1{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(38px,11.5vw,52px);line-height:1.16;
+  margin:20px 0 0;letter-spacing:-.01em;
+}
+h1 em{font-style:normal;color:var(--coral)}
+.sub{margin-top:16px;font-size:15px;color:var(--ink2);letter-spacing:.02em}
+.sub::before{content:"";display:inline-block;width:26px;height:1px;background:var(--ink3);vertical-align:middle;margin-right:10px}
+.hero-img{margin:26px 0 0;border-radius:24px;overflow:hidden;position:relative}
+.hero-img img{width:100%}
+.hero-img figcaption{
+  position:absolute;right:10px;bottom:8px;font-size:10.5px;color:#fff;
+  background:rgba(35,43,51,.42);padding:2px 8px;border-radius:100px;letter-spacing:.04em;
+}
+.scroll-hint{margin-top:22px;display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink3);letter-spacing:.12em}
+.scroll-hint .chev{width:16px;height:26px;border:1.5px solid var(--ink3);border-radius:10px;position:relative;flex:none}
+.scroll-hint .chev::after{
+  content:"";position:absolute;left:50%;top:6px;width:3px;height:7px;border-radius:2px;
+  background:var(--coral);transform:translateX(-50%);animation:down 1.6s infinite;
+}
+@keyframes down{0%{opacity:0;transform:translate(-50%,-3px)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,8px)}}
+
+/* ===== 通用 ===== */
+.sec{padding:56px 0 8px}
+.num{display:inline-flex;align-items:center;gap:7px;font-size:12px;letter-spacing:.16em;color:var(--teal);font-weight:700}
+.num::after{content:"";width:34px;height:1px;background:var(--teal);opacity:.4}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(23px,6.4vw,28px);line-height:1.42;margin:12px 0 18px;letter-spacing:-.005em}
+h2 .hl{background:linear-gradient(transparent 60%,#FFE28A 60%);padding:0 2px}
+p{margin:0 0 16px;color:var(--ink2);font-size:15.5px;line-height:1.95}
+p.lead{font-size:16px;color:var(--ink)}
+.mark{background:linear-gradient(transparent 62%,var(--coral-soft) 62%);padding:0 2px}
+strong{color:var(--ink);font-weight:700}
+.note-line{font-size:11.5px;color:var(--ink3);margin-top:10px;letter-spacing:.03em}
+
+/* 语音按钮 */
+.audio-btn{
+  display:inline-flex;align-items:center;gap:9px;border:1.5px solid var(--line);background:var(--paper);
+  color:var(--ink);border-radius:100px;padding:9px 16px 9px 13px;font-family:var(--sans);
+  font-size:13px;cursor:pointer;letter-spacing:.03em;margin:2px 0 18px;
+}
+.audio-btn .tri{width:0;height:0;border-left:8px solid var(--coral);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.audio-btn.playing{border-color:var(--coral);background:var(--coral-soft)}
+.audio-btn.playing .tri{width:8px;height:8px;border:0;background:var(--coral);border-radius:2px}
+.audio-btn em{font-style:normal;color:var(--ink3);font-size:11.5px}
+
+/* 数字条 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 8px;padding:20px 8px;border-radius:20px;background:var(--paper);border:1px solid var(--line)}
+.stat{text-align:center}
+.stat .n{font-family:var(--serif);font-weight:900;font-size:30px;line-height:1.2;color:var(--coral);font-variant-numeric:tabular-nums}
+.stat .n small{font-size:14px;font-weight:700;margin-left:1px}
+.stat .l{font-size:11.5px;color:var(--ink3);letter-spacing:.04em;margin-top:2px}
+
+/* 引用块 */
+.pull{border-left:3px solid var(--coral);padding:2px 0 2px 16px;margin:24px 0;font-family:var(--serif);font-size:17px;line-height:1.8;color:var(--ink)}
+.pull cite{display:block;font-family:var(--sans);font-style:normal;font-size:12.5px;color:var(--ink3);margin-top:8px;letter-spacing:.04em}
+
+figure.illus{margin:22px 0 6px;position:relative}
+figure.illus img{border-radius:20px;width:100%}
+figure.illus figcaption{font-size:11.5px;color:var(--ink3);margin-top:8px;text-align:right;letter-spacing:.03em}
+
+/* ===== 时间轴 ===== */
+.tlwrap{margin:6px -22px 18px;padding:0 22px}
+.tl{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;padding:6px 0 10px}
+.tl::-webkit-scrollbar{display:none}
+.tl-i{flex:none;width:150px;position:relative;padding-top:26px;cursor:pointer}
+.tl-i::before{content:"";position:absolute;top:8px;left:0;right:0;height:1.5px;background:var(--line)}
+.tl-i:last-child::before{right:50%}
+.tl-i:first-child::before{left:10px}
+.tl-i .dot{position:absolute;top:2px;left:6px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:2.5px solid var(--coral);transition:.25s}
+.tl-i.hi .dot{background:var(--coral);box-shadow:0 0 0 5px var(--coral-soft)}
+.tl-i .d{font-size:11px;color:var(--ink3);letter-spacing:.05em}
+.tl-i .t{font-family:var(--serif);font-size:15px;font-weight:700;line-height:1.4;margin-top:2px;color:var(--ink)}
+.tl-i .m{font-size:12px;color:var(--coral);font-weight:700;margin-top:1px}
+.tl-hint{font-size:11px;color:var(--ink3);letter-spacing:.08em;margin-bottom:14px}
+
+/* ===== 案例翻卡 ===== */
+.cards{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.flip{perspective:1400px;height:214px;cursor:pointer;user-select:none;scroll-margin-top:70px}
+.flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.22,.8,.2,1)}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border-radius:22px;padding:20px 22px;display:flex;flex-direction:column;
+  border:1px solid var(--line);background:var(--paper);
+}
+.f-front{justify-content:space-between}
+.f-tag{font-size:11.5px;letter-spacing:.08em;color:var(--teal);font-weight:700}
+.f-tag.own{color:var(--coral)}
+.f-title{font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.45;margin:6px 0 0}
+.f-desc{font-size:13.5px;color:var(--ink2);line-height:1.7;margin:6px 0 0}
+.f-hint{font-size:12px;color:var(--ink3);display:flex;align-items:center;gap:6px;letter-spacing:.06em}
+.f-hint .dot{width:20px;height:20px;border-radius:50%;background:var(--coral-soft);color:var(--coral);display:grid;place-items:center;font-size:12px;font-weight:700}
+.f-back{transform:rotateY(180deg);background:linear-gradient(160deg,#2C3A3D,#22302F 70%);border-color:transparent;color:#fff;justify-content:center}
+.f-back .amt{font-family:var(--serif);font-weight:900;font-size:34px;color:var(--yellow);line-height:1.1;font-variant-numeric:tabular-nums}
+.f-back .amt small{font-size:15px;font-weight:700;margin-left:2px}
+.f-back .body{font-size:13px;line-height:1.75;color:rgba(255,255,255,.86);margin-top:8px}
+.f-back .tag2{font-size:11px;letter-spacing:.1em;color:rgba(255,255,255,.55);margin-bottom:4px}
+
+/* ===== 条形图 ===== */
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 18px 14px;margin-top:18px}
+.chart .ch-t{font-size:12px;letter-spacing:.1em;color:var(--ink3);margin-bottom:14px}
+.barrow{display:flex;align-items:center;gap:9px;margin-bottom:11px}
+.barrow .bl{width:56px;flex:none;font-size:12px;color:var(--ink2);text-align:right}
+.btrack{flex:1;height:16px;background:#F6F1E6;border-radius:99px;overflow:hidden}
+.bfill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#F0603F,#FF9A6E);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.bfill.g{background:linear-gradient(90deg,#2C8C7E,#5FB7A2)}
+.barrow .bv{width:44px;flex:none;font-size:12.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.chart .ch-n{font-size:11px;color:var(--ink3);line-height:1.7;margin-top:4px}
+
+/* ===== 学生引语 ===== */
+.stu{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.qcard{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px 16px}
+.qcard::before{content:"“";position:absolute;right:16px;top:2px;font-family:var(--serif);font-size:52px;line-height:1;color:var(--coral-soft)}
+.qcard .who{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.06em;margin-bottom:6px}
+.qcard p{margin:0;font-size:15px;line-height:1.9;color:var(--ink)}
+.qcard .tail{font-size:13.5px;color:var(--ink2);margin-top:8px;line-height:1.85}
+
+/* ===== 老师 ===== */
+.tcard{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:20px 20px 6px;margin-top:14px;position:relative;overflow:hidden}
+.tcard::after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:var(--teal-soft);z-index:0}
+.tcard>*{position:relative;z-index:1}
+.tname{font-family:var(--serif);font-size:19px;font-weight:700;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.tname .role{font-family:var(--sans);font-size:11.5px;font-weight:500;color:var(--ink3);letter-spacing:.04em;background:#F7F3E9;padding:3px 9px;border-radius:100px}
+.tcard ul{margin:12px 0 18px;padding:0;list-style:none}
+.tcard li{position:relative;padding-left:18px;margin-bottom:10px;font-size:14.5px;line-height:1.85;color:var(--ink2)}
+.tcard li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:6px;border-radius:50%;background:var(--coral);opacity:.85}
+.tcard li b{color:var(--ink);font-weight:700}
+
+/* 折叠延伸阅读 */
+.fold{background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:16px 0 6px;overflow:hidden}
+.fold-h{display:flex;align-items:center;gap:10px;padding:15px 18px;cursor:pointer;font-size:14px;font-weight:700;color:var(--ink)}
+.fold-h .plus{margin-left:auto;width:22px;height:22px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-size:15px;font-weight:700;transition:.3s;flex:none}
+.fold.on .fold-h .plus{transform:rotate(45deg)}
+.fold-b{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.fold.on .fold-b{max-height:900px}
+.fold-b .in{padding:0 18px 16px}
+.fold-b p{font-size:13.5px;line-height:1.9;color:var(--ink2);margin:0 0 10px}
+.fold-b p:last-child{margin-bottom:0}
+.fold-b .law{font-family:var(--serif);font-size:13.5px;color:var(--ink);background:#FBF7EC;border-radius:12px;padding:12px 14px;margin-bottom:10px;line-height:1.85}
+
+/* ===== 小测 ===== */
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px 20px 20px;margin-top:6px;overflow:hidden;position:relative}
+.qmeta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink3);letter-spacing:.06em}
+.qmeta .cnt{font-variant-numeric:tabular-nums}
+.qmeta .cnt b{color:var(--coral);font-size:15px}
+.qdots{display:flex;gap:5px;margin:12px 0 0}
+.qdots i{height:4px;flex:1;border-radius:99px;background:#EFE9DC;transition:.35s}
+.qdots i.done{background:var(--teal)}
+.qdots i.now{background:var(--coral)}
+.qscene{font-size:12px;color:var(--teal);font-weight:700;letter-spacing:.08em;margin:16px 0 6px}
+.qtxt{font-size:16.5px;line-height:1.8;color:var(--ink);font-weight:500;margin:0 0 16px;min-height:64px}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{
+  text-align:left;width:100%;font-family:var(--sans);font-size:14.5px;line-height:1.7;color:var(--ink);
+  background:#FDFAF2;border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer;
+  transition:.22s;display:flex;gap:10px;align-items:flex-start;
+}
+.opt:hover{border-color:#DCD3C0;background:#FBF6EA}
+.opt .k{flex:none;width:21px;height:21px;border-radius:50%;background:#EFE9DC;color:var(--ink2);font-size:11.5px;font-weight:700;display:grid;place-items:center;margin-top:1px}
+.opt.ok{border-color:var(--teal);background:var(--teal-soft)}
+.opt.ok .k{background:var(--teal);color:#fff}
+.opt.no{border-color:var(--coral);background:var(--coral-soft)}
+.opt.no .k{background:var(--coral);color:#fff}
+.opt[disabled]{cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.8;display:none}
+.fb.on{display:block;animation:fade .4s ease}
+.fb .verdict{font-weight:700;font-size:14px;display:block;margin-bottom:4px}
+.fb.good{background:var(--teal-soft);color:#1F6459}
+.fb.bad{background:var(--coral-soft);color:#A63A22}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.next{margin-top:14px;width:100%;border:0;border-radius:14px;padding:14px;cursor:pointer;background:var(--ink);color:#fff;font-family:var(--sans);font-size:14.5px;font-weight:700;letter-spacing:.06em;display:none}
+.next.on{display:block}
+.result{display:none;text-align:center;padding:12px 0 4px}
+.result.on{display:block;animation:fade .45s ease}
+.result .big{font-family:var(--serif);font-weight:900;font-size:52px;color:var(--coral);line-height:1}
+.result .big small{font-size:18px;color:var(--ink3);font-weight:700}
+.result .cmt{font-size:15px;color:var(--ink);margin:12px 0 4px;font-weight:500}
+.result .sub2{font-size:13px;color:var(--ink2);line-height:1.8}
+.again{margin-top:16px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:100px;padding:10px 22px;font-size:13.5px;font-family:var(--sans);cursor:pointer;letter-spacing:.05em}
+
+/* ===== 素材四类 ===== */
+.srcs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.src{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 14px}
+.src .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px}
+.src .ic svg{width:19px;height:19px}
+.src h3{font-size:14px;margin:0 0 5px;font-weight:700;line-height:1.5}
+.src p{font-size:12px;line-height:1.7;color:var(--ink3);margin:0}
+
+/* ===== 自查清单 ===== */
+.check{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:4px 18px;margin-top:6px}
+.ck{display:flex;gap:11px;padding:14px 0;border-bottom:1px dashed #EDE5D4;font-size:14px;line-height:1.75;color:var(--ink2);cursor:pointer;align-items:flex-start;transition:.2s}
+.ck:last-child{border-bottom:0}
+.ck .bx{flex:none;width:19px;height:19px;border-radius:6px;border:1.5px solid #D8CFBC;margin-top:4px;display:grid;place-items:center;transition:.2s}
+.ck .bx::after{content:"";width:9px;height:5px;border-left:1.8px solid #fff;border-bottom:1.8px solid #fff;transform:rotate(-45deg) translateY(-1px);opacity:0;transition:.2s}
+.ck.on .bx{background:var(--teal);border-color:var(--teal)}
+.ck.on .bx::after{opacity:1}
+.ck.on{color:var(--ink3)}
+.ck.on span{text-decoration:line-through;text-decoration-color:#CFC6B4}
+.ckbar{display:flex;align-items:center;gap:10px;margin:14px 0 2px;font-size:12.5px;color:var(--ink3)}
+.ckbar .prog{flex:1;height:6px;border-radius:99px;background:#F0EADC;overflow:hidden}
+.ckbar .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2C8C7E,#7BC6B2);border-radius:99px;transition:width .4s ease}
+.ckbar b{color:var(--teal);font-variant-numeric:tabular-nums}
+.cktips{font-size:12.5px;color:var(--ink3);margin-top:10px;min-height:20px}
+
+/* ===== 结尾 ===== */
+.end{padding:48px 0 60px;text-align:center}
+.end .rule{height:1px;background:var(--line);margin-bottom:30px}
+.end .fin{font-family:var(--serif);font-size:16px;color:var(--ink2);letter-spacing:.04em;line-height:2}
+.end .fin b{color:var(--coral);font-weight:700}
+.top{margin-top:22px;border:1.5px solid var(--line);background:transparent;color:var(--ink2);border-radius:100px;padding:9px 22px;font-size:13px;font-family:var(--sans);cursor:pointer}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .flip-in{transition:none}
+  .scroll-hint .chev::after{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="mini"><b>一张配图的代价</b><span id="pct">0%</span></div>
+
+<!-- ===== 封面 ===== -->
+<header class="hero">
+  <div class="kicker"><i></i>校园调查 · 著作权</div>
+  <h1>一张配图的<br><em>代价</em></h1>
+  <div class="sub">高校公众号配图纠纷调查</div>
+  <figure class="hero-img">
+    <img src="hero.jpg" alt="学生浏览公众号推文，周围是带版权标记的素材图片">
+    <figcaption>示意图</figcaption>
+  </figure>
+  <div class="scroll-hint"><span class="chev"></span>上滑，看这起纠纷怎么发生</div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <!-- ===== 导语 ===== -->
+  <section class="sec reveal">
+    <button class="audio-btn" id="tts"><span class="tri"></span>听这段报道 <em>约30秒</em></button>
+    <p class="lead" id="lead">课程作业、学科竞赛、社团公众号运营、班级宣传推送，是大学生日常学习与实践的组成部分。课程汇报PPT、竞赛作品、公众号推文中使用的配图，部分来自朋友圈分享、网络搜索或社交平台转载。</p>
+    <p>2026年6月，本校传媒学院新媒体公众号发生一起配图纠纷，双方以<span class="mark">500元</span>和解结案，校内其他学院曾出现同类情形。围绕相关案件事实与著作权边界，我们采访了本校经济法学教师毛翔、传媒伦理与法规授课教师翟真及校内学生。</p>
+
+    <div class="stats">
+      <div class="stat"><div class="n"><span data-count="1">0</span></div><div class="l">张网络配图</div></div>
+      <div class="stat"><div class="n"><span data-count="0">0</span></div><div class="l">处来源标注</div></div>
+      <div class="stat"><div class="n"><span data-count="500">0</span><small>元</small></div><div class="l">和解金额</div></div>
+    </div>
+    <div class="note-line">数据来源：校内情况说明</div>
+  </section>
+
+  <!-- ===== 01 事件 ===== -->
+  <section class="sec reveal">
+    <div class="num">01 事件</div>
+    <h2>排版时随手存的图，<br>最后谈成了<span class="hl">500元</span></h2>
+    <p>据我们了解，2026年6月，传媒学院新媒体公众号在制作推文时，负责排版的同学从网络渠道下载图片作为配图素材。推文未标注图片来源，也未事先取得图片作者的使用许可。</p>
+    <p>该图片权利人发现后提起诉讼，双方进入协商程序，最终以500元达成和解，侵权图片随后删除。</p>
+    <p>除传媒学院外，校内其他学院在公众号推送、活动宣传物料制作过程中，也出现过类似图片素材使用纠纷。涉事素材多来自<strong>网络搜索、社交平台转载、他人朋友圈分享</strong>等渠道，使用前未核查作者身份与授权状态，部分推文未标注图片作者、作品名称及来源。</p>
+
+    <div class="pull">
+      私下自己参考、欣赏，和放到PPT里汇报、放到公众号里推送，在法律性质上并不相同。
+      <cite>——本校经济法学教师 毛翔</cite>
+    </div>
+  </section>
+
+  <!-- ===== 02 同类案件 ===== -->
+  <section class="sec reveal" id="cases">
+    <div class="num">02 同类案件</div>
+    <h2>三个高校，<br>都在这件事上了结</h2>
+    <p>公开资料显示，同类纠纷在其他高校已有先例。下面这条时间轴串起三起案件，点任意一案可以直接翻到它的结果。</p>
+
+    <div class="tlwrap">
+      <div class="tl" id="tl">
+        <div class="tl-i" data-i="0"><span class="dot"></span><div class="d">2024年4月</div><div class="t">湖北 · 某学院</div><div class="m">700元</div></div>
+        <div class="tl-i" data-i="1"><span class="dot"></span><div class="d">2024年8月</div><div class="t">辽宁 · 锦州某大学</div><div class="m">500元</div></div>
+        <div class="tl-i" data-i="2"><span class="dot"></span><div class="d">2026年6月</div><div class="t">本校 · 传媒学院</div><div class="m">500元</div></div>
+      </div>
+    </div>
+    <div class="tl-hint">← 时间轴可左右滑动，点一下跳到对应案件</div>
+
+    <figure class="illus">
+      <img src="case.jpg" alt="桌面上的文件、电脑在线调解画面与法槌插画">
+      <figcaption>示意图</figcaption>
+    </figure>
+
+    <div class="cards" id="cards">
+      <div class="flip" id="card0" data-amt="700" tabindex="0" role="button" aria-label="翻开湖北某学院案例结果">
+        <div class="flip-in">
+          <div class="face f-front">
+            <div>
+              <div class="f-tag">湖北 · 2024年4月</div>
+              <div class="f-title">某学院公众号文章配图</div>
+              <div class="f-desc">文章使用原告享有著作权的摄影作品，未获授权，也未标注作者及来源。原告诉请赔偿1万元。来源：新华网报道，武汉东湖新技术开发区人民法院办结。</div>
+            </div>
+            <div class="f-hint"><span class="dot">↻</span>点击卡片翻开结果</div>
+          </div>
+          <div class="face f-back">
+            <div class="tag2">在线调解结果</div>
+            <div class="amt"><span class="c">0</span><small>元</small></div>
+            <div class="body">学校公众号删除照片并赔偿版权所有人。法官考虑到运营人员为在校大学生、学校发现问题后第一时间删除图片并表示将加强版权教育。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" id="card1" data-amt="500" tabindex="0" role="button" aria-label="翻开锦州某大学案例结果">
+        <div class="flip-in">
+          <div class="face f-front">
+            <div>
+              <div class="f-tag">辽宁 · 2024年8月</div>
+              <div class="f-title">锦州某大学公众号毕业季文章</div>
+              <div class="f-desc">文章使用沈阳某公司享有著作权的摄影作品，原告申请电子数据保全后提起诉讼。来源：锦州市古塔区人民法院公开信息。</div>
+            </div>
+            <div class="f-hint"><span class="dot">↻</span>点击卡片翻开结果</div>
+          </div>
+          <div class="face f-back">
+            <div class="tag2">在线调解结果</div>
+            <div class="amt"><span class="c">0</span><small>元</small></div>
+            <div class="body">法院组织双方在线调解，最终达成和解：学校公众号删除图片并赔偿500元。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flip" id="card2" data-amt="500" tabindex="0" role="button" aria-label="翻开本校案例结果">
+        <div class="flip-in">
+          <div class="face f-front">
+            <div>
+              <div class="f-tag own">本校 · 2026年6月</div>
+              <div class="f-title">传媒学院新媒体公众号</div>
+              <div class="f-desc">排版同学从网络下载配图，推文未标注来源、未取得许可，权利人发现后提起诉讼，双方进入协商。</div>
+            </div>
+            <div class="f-hint"><span class="dot">↻</span>点击卡片翻开结果</div>
+          </div>
+          <div class="face f-back">
+            <div class="tag2">处理结果</div>
+            <div class="amt"><span class="c">0</span><small>元</small></div>
+            <div class="body">双方以协商方式达成和解，侵权图片随后删除。校内其他学院亦出现同类情形。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart">
+      <div class="ch-t">三起案件的赔偿金额（元）</div>
+      <div class="barrow"><div class="bl">湖北</div><div class="btrack"><div class="bfill g" data-w="100"></div></div><div class="bv" data-count="700">0</div></div>
+      <div class="barrow"><div class="bl">锦州</div><div class="btrack"><div class="bfill" data-w="71"></div></div><div class="bv" data-count="500">0</div></div>
+      <div class="barrow"><div class="bl">本校</div><div class="btrack"><div class="bfill" data-w="71"></div></div><div class="bv" data-count="500">0</div></div>
+      <div class="ch-n">湖北一案原告诉请1万元，经在线调解后赔偿700元；三案均以“删除图片＋赔偿”告终。</div>
+    </div>
+  </section>
+
+  <!-- ===== 03 学生 ===== -->
+  <section class="sec reveal">
+    <div class="num">03 学生</div>
+    <h2>“先找图，<br>不会先想授权的事”</h2>
+    <p>在采访中，我们询问了不同专业学生在作业、竞赛和公众号排版中获取配图的渠道。</p>
+
+    <figure class="illus">
+      <img src="students.jpg" alt="三名不同专业的学生并排坐着，分别使用手机、电脑和纸质稿">
+      <figcaption>示意图</figcaption>
+    </figure>
+
+    <div class="stu">
+      <div class="qcard">
+        <div class="who">新闻学专业学生</div>
+        <p>“之前觉得只要不拿去卖钱，拿来做作业应该不算什么问题，也没有想过要先去问作者能不能用。”“看到同学朋友圈发的照片，觉得构图合适就存下来，没特意考虑过这张图有没有版权。”</p>
+        <div class="tail">制作课程汇报PPT时，配图通常通过搜索引擎查找，遇到合适的直接保存；发布前一般不逐一核查版权声明，也没有保留素材来源链接。</div>
+      </div>
+      <div class="qcard">
+        <div class="who">法学专业学生</div>
+        <p>“学过著作权法，知道作品受保护，但落到自己做PPT的时候，往往先找图，不会先想授权的事。”</p>
+        <div class="tail">完成案例分析、课程展示等作业时，引用图片主要通过网络搜索获取，此前较少考虑配图的著作权问题。“现在回头看，就算是课堂展示，直接用别人的图也应该注明来源。”</div>
+      </div>
+      <div class="qcard">
+        <div class="who">参与学院新媒体运营的学生</div>
+        <p>“推送安排得比较急，找图的时候主要看画面和主题合不合适，来源这块有时候顾不上细看。”</p>
+        <div class="tail">公众号推文排版时间较紧，配图主要由排版同学自行下载，团队内部没有固定的素材来源核查流程；活动新闻类稿件优先选用现场拍摄照片，人物、风景类补充配图来自网络素材。“之前也遇到过读者提醒配图来源的情况，后来才意识到要保存素材链接和授权说明。”</div>
+      </div>
+    </div>
+    <div class="note-line">以上表述仅代表受访学生个人观点，不能代表全体学生。</div>
+  </section>
+
+  <!-- ===== 04 解读 ===== -->
+  <section class="sec reveal">
+    <div class="num">04 解读</div>
+    <h2>著作权，<br>从作品完成那天就有了</h2>
+
+    <div class="tcard">
+      <div class="tname">毛翔<span class="role">经济法学教师</span></div>
+      <ul>
+        <li>摄影作品、美术作品、文字作品等符合法定条件的作品，<b>自创作完成之日起自动享有著作权</b>，不以是否登记为前提。</li>
+        <li>著作权人依法享有复制权、信息网络传播权、署名权等权利；把作品发到朋友圈、社交平台，<b>并不意味着对复制、改编、传播权利作出概括放弃</b>。</li>
+        <li>著作权法对合理使用作出法定列举：符合法定情形的使用可以不经许可、不支付报酬，但应当<b>指明作者姓名或者名称、作品名称</b>，且不得影响作品正常使用、不得合理损害权利人合法权益。</li>
+        <li>判断是否落入合理使用，需结合使用目的、作品性质、使用比例、对原作市场价值的影响综合判断。</li>
+        <li>信息网络传播权关注作品是否被置于网络环境中，使公众可以在其个人选定的时间和地点获得作品。作业提交、课堂展示、公众号推送在传播范围和使用方式上存在差异，是否侵权需结合具体行为认定。</li>
+      </ul>
+    </div>
+
+    <div class="tcard">
+      <div class="tname">翟真<span class="role">传媒伦理与法规教师</span></div>
+      <ul>
+        <li>图片、插画、音乐、文案等素材使用前应确认来源，区分<b>自行创作、正版素材库授权、他人授权作品、合理引用</b>四类。</li>
+        <li>使用过程中应保留<b>授权截图、素材授权说明和来源链接</b>，便于后续核查。</li>
+        <li>署名权属于著作权人身权的一部分，注明作者、作品名称和来源是法定合理使用情形中的要求之一。</li>
+        <li>即使素材来自免费素材网站，也应查看平台授权协议，确认允许使用的场景、是否可以修改、是否需要署名。</li>
+        <li>对于朋友圈中的原创作品，保存后若用于公开展示、排版或投稿，与个人私下收藏欣赏不同，使用前应通过私信等方式确认作者是否同意及使用范围。</li>
+        <li>原创作者保留原图、源文件、创作过程记录和发布时间记录，是后续主张权利的证据材料。</li>
+      </ul>
+    </div>
+
+    <div class="fold" id="fold1">
+      <div class="fold-h">延伸阅读：合理使用到底怎么判定<span class="plus">+</span></div>
+      <div class="fold-b"><div class="in">
+        <div class="law">《著作权法》第二十四条列举了可以不经许可、不支付报酬使用作品的情形，包括为个人学习、研究或者欣赏使用他人已经发表的作品，为介绍、评论某一作品或者说明某一问题适当引用等；同时要求指明作者姓名或者名称、作品名称，并且不得影响该作品的正常使用，也不得不合理地损害著作权人的合法权益。</div>
+        <p>把这条落到校园场景里，关键不在“我是不是学生”“有没有赚钱”，而在四件事：用在了哪个场景、传播范围有多大、用了多少、有没有署名和标注来源。</p>
+        <p>课堂内部分享与公众号公开推送，传播范围不同，判断结果往往也不同。真要用于公开渠道，最稳妥的路径仍然是先取得许可。</p>
+      </div></div>
+    </div>
+
+    <div class="fold" id="fold2">
+      <div class="fold-h">延伸阅读：法院在同类案件里怎么说<span class="plus">+</span></div>
+      <div class="fold-b"><div class="in">
+        <p>浙江法院网在普法文章中表述：无论行为人是否营利，未经许可通过网络传播他人作品，若使著作权人保障作品经济利益的愿望落空，仍可能构成侵权。</p>
+        <p>广东法院在调解同类教育科技公司图片侵权纠纷过程中，向当事人释明“网上免费下载不等于免费使用”“非营利使用不等于合理使用”。</p>
+        <p>在同类摄影作品纠纷中，原始底片、创作过程文件、作品发布时间记录、聊天记录等材料，是认定权利归属与侵权事实的证据。</p>
+      </div></div>
+    </div>
+
+    <div class="pull">
+      网上免费下载不等于免费使用，非营利使用也不等于合理使用。
+      <cite>——广东法院在同类图片侵权纠纷调解中的释明（据公开资料）</cite>
+    </div>
+  </section>
+
+  <!-- ===== 05 小测 ===== -->
+  <section class="sec reveal">
+    <div class="num">05 互动</div>
+    <h2>测一测：<br>这张图，能用吗？</h2>
+    <p>四个校园里最常见的场景，选一个你的判断，立刻看到答案和理由。</p>
+
+    <div class="quiz" id="quiz">
+      <div class="qhead">
+        <div class="qmeta"><span>情境判断</span><span class="cnt"><b id="qnow">1</b> / 4</span></div>
+        <div class="qdots" id="dots"></div>
+        <div class="qscene" id="qscene"></div>
+        <p class="qtxt" id="qtxt"></p>
+        <div class="opts" id="opts"></div>
+        <div class="fb" id="fb"></div>
+        <button class="next" id="next">下一题 →</button>
+      </div>
+      <div class="result" id="result">
+        <div class="big"><span id="score">0</span><small> / 4</small></div>
+        <div class="cmt" id="cmt"></div>
+        <div class="sub2" id="cmt2"></div>
+        <button class="again" id="again">再测一次</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 06 素材 ===== -->
+  <section class="sec reveal">
+    <div class="num">06 方法</div>
+    <h2>什么素材，<br>可以放心用</h2>
+    <p>公开资料中列出的可用素材来源，可以对应到日常做PPT、排版、做海报的每一步。</p>
+    <div class="srcs">
+      <div class="src">
+        <div class="ic" style="background:#E1F1EC"><svg viewBox="0 0 24 24" fill="none" stroke="#2C8C7E" stroke-width="1.8"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h2l1.2-1.6h6.6L16.5 6h2A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.3" r="3.4"/></svg></div>
+        <h3>自己拍摄、自己创作</h3>
+        <p>现场照片、自己画的插画，来源最干净。</p>
+      </div>
+      <div class="src">
+        <div class="ic" style="background:#FFF1D6"><svg viewBox="0 0 24 24" fill="none" stroke="#B98724" stroke-width="1.8"><path d="M4 5.5h6.5v6.5H4zM13.5 5.5H20v6.5h-6.5zM4 14h6.5v5.5H4zM13.5 14H20v5.5h-6.5z"/></svg></div>
+        <h3>正版素材库</h3>
+        <p>明确标注可免费商用或可用于校园场景，并确认授权范围。</p>
+      </div>
+      <div class="src">
+        <div class="ic" style="background:#FFE7DF"><svg viewBox="0 0 24 24" fill="none" stroke="#F0603F" stroke-width="1.8"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 13h6M9 16.5h4"/></svg></div>
+        <h3>取得作者书面授权</h3>
+        <p>私信、邮件确认使用渠道、能否修改、是否需署名。</p>
+      </div>
+      <div class="src">
+        <div class="ic" style="background:#E8EAF6"><svg viewBox="0 0 24 24" fill="none" stroke="#4C5B8C" stroke-width="1.8"><path d="M4 6.5h7v11H4zM13 6.5h7v11h-7z"/><path d="M11 9.5h2M11 13h2"/></svg></div>
+        <h3>法定合理使用</h3>
+        <p>符合法定情形，并标明作者、作品名称与出处。</p>
+      </div>
+    </div>
+    <p style="margin-top:16px">若图片带有水印、版权声明或“禁止转载”标识，应先取得许可再使用。</p>
+  </section>
+
+  <!-- ===== 07 自查 ===== -->
+  <section class="sec reveal">
+    <div class="num">07 自查</div>
+    <h2>排版之前，<br>先过一遍这张清单</h2>
+    <p>点一下勾掉你已经做到的，看看还差哪几步。</p>
+    <div class="check" id="checklist">
+      <div class="ck"><span class="bx"></span><span>每张配图都说得出它从哪来、作者是谁。</span></div>
+      <div class="ck"><span class="bx"></span><span>使用的是自己创作，或正版素材库授权范围内的素材。</span></div>
+      <div class="ck"><span class="bx"></span><span>朋友圈、网络搜到的图片，已私信或邮件确认过授权范围。</span></div>
+      <div class="ck"><span class="bx"></span><span>正文里标注了作者、作品名称和来源。</span></div>
+      <div class="ck"><span class="bx"></span><span>授权截图、素材链接已经随稿归档。</span></div>
+    </div>
+    <div class="ckbar"><span>已核对 <b id="ckn">0</b>/5</span><div class="prog"><i id="ckp"></i></div></div>
+    <div class="cktips" id="cktips"></div>
+
+    <div class="pull" style="margin-top:22px">
+      做新媒体排版时，素材核查应该成为固定步骤。先确认来源、保存授权记录，再进入排版环节，比事后删除、协商更稳妥。
+      <cite>——传媒伦理与法规教师 翟真</cite>
+    </div>
+  </section>
+
+  <!-- ===== 结尾 ===== -->
+  <section class="end reveal">
+    <div class="rule"></div>
+    <div class="fin">一张图，可能只需要几秒钟右键保存；<br>但一张图的责任，会一直挂在<b>推送出去</b>的那条链接上。</div>
+    <button class="top" id="top">回到开头 ↑</button>
+  </section>
+
+</div>
+</main>
+
+<script>
+(function(){
+  var bar = document.getElementById('bar');
+  var mini = document.getElementById('mini');
+  var pctEl = document.getElementById('pct');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.scrollY || h.scrollTop;
+    var p = max > 0 ? Math.min(100, y / max * 100) : 0;
+    bar.style.width = p + '%';
+    pctEl.textContent = Math.round(p) + '%';
+    if (y > window.innerHeight * 0.85) mini.classList.add('on'); else mini.classList.remove('on');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // 数字滚动
+  function countUp(el){
+    var target = parseInt(el.getAttribute('data-count'),10) || 0;
+    if(target === 0){ el.textContent = '0'; return; }
+    var t0 = null, dur = 900;
+    function step(t){
+      if(!t0) t0 = t;
+      var k = Math.min(1,(t-t0)/dur), e = 1 - Math.pow(1-k,3);
+      el.textContent = Math.round(target*e);
+      if(k<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io2 = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ countUp(e.target); io2.unobserve(e.target); } });
+  }, {threshold:0.5});
+  document.querySelectorAll('[data-count]').forEach(function(el){ io2.observe(el); });
+
+  // 条形图生长
+  var io3 = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.style.width = e.target.getAttribute('data-w') + '%';
+        io3.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.4});
+  document.querySelectorAll('.bfill').forEach(function(el){ io3.observe(el); });
+
+  // 翻卡
+  function flipCard(card){
+    var on = card.classList.toggle('on');
+    if(on){
+      var c = card.querySelector('.c');
+      if(c && !c.dataset.done){
+        c.dataset.done = '1';
+        var amt = parseInt(card.getAttribute('data-amt'),10), t0=null;
+        function step(t){
+          if(!t0) t0=t;
+          var k=Math.min(1,(t-t0)/800), e=1-Math.pow(1-k,3);
+          c.textContent = Math.round(amt*e);
+          if(k<1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+    }
+  }
+  document.querySelectorAll('.flip').forEach(function(card){
+    card.addEventListener('click', function(){ flipCard(card); });
+    card.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); flipCard(card); }
+    });
+  });
+
+  // 时间轴 → 定位卡片
+  var tlItems = document.querySelectorAll('.tl-i');
+  tlItems.forEach(function(item){
+    item.addEventListener('click', function(){
+      var i = parseInt(item.getAttribute('data-i'),10);
+      var card = document.getElementById('card' + i);
+      tlItems.forEach(function(x){ x.classList.remove('hi'); });
+      item.classList.add('hi');
+      if(card){
+        card.scrollIntoView({behavior:'smooth', block:'center'});
+        if(!card.classList.contains('on')) setTimeout(function(){ flipCard(card); }, 420);
+      }
+    });
+  });
+
+  // 折叠
+  document.querySelectorAll('.fold').forEach(function(f){
+    f.querySelector('.fold-h').addEventListener('click', function(){ f.classList.toggle('on'); });
+  });
+
+  // 语音朗读
+  var ttsBtn = document.getElementById('tts');
+  var speaking = false;
+  if(!('speechSynthesis' in window)){
+    ttsBtn.style.display = 'none';
+  }else{
+    ttsBtn.addEventListener('click', function(){
+      if(speaking){ window.speechSynthesis.cancel(); speaking=false; ttsBtn.classList.remove('playing'); ttsBtn.innerHTML='<span class="tri"></span>听这段报道 <em>约30秒</em>'; return; }
+      var u = new SpeechSynthesisUtterance('一张配图的代价。高校公众号配图纠纷调查。课程作业、学科竞赛、社团公众号运营、班级宣传推送，是大学生日常学习与实践的组成部分。二〇二六年六月，本校传媒学院新媒体公众号发生一起配图纠纷，双方以五百元和解结案，校内其他学院曾出现同类情形。');
+      u.lang = 'zh-CN'; u.rate = 0.95; u.pitch = 1;
+      u.onend = function(){ speaking=false; ttsBtn.classList.remove('playing'); ttsBtn.innerHTML='<span class="tri"></span>听这段报道 <em>约30秒</em>'; };
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+      speaking = true;
+      ttsBtn.classList.add('playing');
+      ttsBtn.innerHTML='<span class="tri"></span>正在朗读，点此停止';
+    });
+  }
+
+  // 自查清单
+  var cks = document.querySelectorAll('#checklist .ck');
+  var ckn = document.getElementById('ckn'), ckp = document.getElementById('ckp'), cktips = document.getElementById('cktips');
+  function refresh(){
+    var n = 0;
+    cks.forEach(function(c){ if(c.classList.contains('on')) n++; });
+    ckn.textContent = n;
+    ckp.style.width = (n/cks.length*100) + '%';
+    if(n === cks.length){ cktips.textContent = '五项都过了，可以放心排版了。'; }
+    else if(n >= 3){ cktips.textContent = '还差 ' + (cks.length-n) + ' 项，补上再发推文会更稳。'; }
+    else if(n > 0){ cktips.textContent = '还有 ' + (cks.length-n) + ' 项待确认。'; }
+    else { cktips.textContent = '先别急着找图，从第一条开始。'; }
+  }
+  cks.forEach(function(c){ c.addEventListener('click', function(){ c.classList.toggle('on'); refresh(); }); });
+  refresh();
+
+  // ===== 小测 =====
+  var QS = [
+    {
+      scene:'情境一 · 课程作业',
+      q:'做课程汇报PPT，从搜索引擎里找到一张摄影作品，直接拖进页面，页脚没有写任何来源。',
+      opts:[
+        {t:'课堂内部展示，属于个人学习，没问题', ok:false, why:'即便展示范围限于班级和课堂，未标注作者、作品名称与来源，仍可能侵害署名权；是否构成合理使用还要看使用方式与比例。'},
+        {t:'存在侵权风险，至少要标明作者和出处', ok:true, why:'合理使用的法定情形要求指明作者姓名或名称、作品名称。课堂展示不等于可以随意使用他人作品，署名是最低限度的要求。'}
+      ]
+    },
+    {
+      scene:'情境二 · 社团公众号',
+      q:'朋友圈刷到同学拍的校园照片，觉得构图很好，保存下来直接做了社团公众号推文的封面。',
+      opts:[
+        {t:'朋友圈已经公开了，可以直接用', ok:false, why:'发布到朋友圈只是通过社交平台分享，并不意味着作者放弃复制、改编、传播等权利。'},
+        {t:'需要先私信征得同学同意，并标注作者', ok:true, why:'把照片用于公众号推送，是将其置于网络环境中供公众获取，涉及信息网络传播；使用前应确认作者是否同意、使用范围如何，并注明作者与来源。'}
+      ]
+    },
+    {
+      scene:'情境三 · 正版素材库',
+      q:'从明确标注“可免费商用”的正版素材库下载插画，用于学院公众号，同时保存了平台授权说明截图。',
+      opts:[
+        {t:'可以使用，并留好授权记录', ok:true, why:'这是相对稳妥的做法。免费素材也要看授权协议约定的使用场景、能否修改、是否需要署名，留存截图便于后续核查。'},
+        {t:'免费素材一律不能用', ok:false, why:'免费素材库授权范围内的作品可以按协议使用，关键在于确认授权范围并保留凭证，而不是一概排除。'}
+      ]
+    },
+    {
+      scene:'情境四 · 活动现场',
+      q:'学院活动新闻推文，配图用的是自己在现场拍的合影照片。',
+      opts:[
+        {t:'基本没问题，但要注意画面中他人的肖像', ok:true, why:'自行拍摄属于自己创作，著作权层面风险较低；但照片中若能识别出特定个人，公开推送还可能涉及肖像权，需征得同意。'},
+        {t:'自己的照片也不能随便用', ok:false, why:'自己拍摄、自己创作的作品，著作权归自己，可以正常使用；需要额外注意的是画面中他人肖像与隐私。'}
+      ]
+    }
+  ];
+
+  var idx = 0, score = 0, locked = false;
+  var dotsEl = document.getElementById('dots');
+  var qnow = document.getElementById('qnow');
+  var qscene = document.getElementById('qscene');
+  var qtxt = document.getElementById('qtxt');
+  var optsEl = document.getElementById('opts');
+  var fb = document.getElementById('fb');
+  var next = document.getElementById('next');
+  var qhead = document.querySelector('.qhead');
+  var result = document.getElementById('result');
+
+  QS.forEach(function(){ var i=document.createElement('i'); dotsEl.appendChild(i); });
+
+  function paintDots(){
+    Array.prototype.forEach.call(dotsEl.children, function(el,i){
+      el.className = i < idx ? 'done' : (i === idx ? 'now' : '');
+    });
+  }
+
+  function render(){
+    var q = QS[idx];
+    locked = false;
+    qnow.textContent = idx + 1;
+    qscene.textContent = q.scene;
+    qtxt.textContent = q.q;
+    fb.className = 'fb';
+    fb.innerHTML = '';
+    next.classList.remove('on');
+    next.textContent = idx === QS.length - 1 ? '看结果 →' : '下一题 →';
+    optsEl.innerHTML = '';
+    q.opts.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.className = 'opt';
+      b.innerHTML = '<span class="k">' + String.fromCharCode(65+i) + '</span><span>' + o.t + '</span>';
+      b.addEventListener('click', function(){ choose(b, o); });
+      optsEl.appendChild(b);
+    });
+    paintDots();
+  }
+
+  function choose(btn, o){
+    if(locked) return;
+    locked = true;
+    Array.prototype.forEach.call(optsEl.children, function(b){ b.disabled = true; });
+    if(o.ok){
+      btn.classList.add('ok'); score++;
+      fb.className = 'fb on good';
+    }else{
+      btn.classList.add('no');
+      Array.prototype.forEach.call(optsEl.children, function(b, i){
+        if(QS[idx].opts[i].ok) b.classList.add('ok');
+      });
+      fb.className = 'fb on bad';
+    }
+    fb.innerHTML = '<span class="verdict">' + (o.ok ? '✓ 判断正确' : '✕ 这个判断有风险') + '</span>' + o.why;
+    next.classList.add('on');
+  }
+
+  next.addEventListener('click', function(){
+    if(idx < QS.length - 1){ idx++; render(); }
+    else { showResult(); }
+  });
+
+  function showResult(){
+    qhead.style.display = 'none';
+    result.classList.add('on');
+    document.getElementById('score').textContent = score;
+    var cmt = '', cmt2 = '';
+    if(score === 4){ cmt = '满分。你已经摸到著作权边界的门道了。'; cmt2 = '把“先确认来源、再保存授权记录”变成排版流程里的固定一步，就不会有下一个500元。'; }
+    else if(score === 3){ cmt = '已经很接近了。'; cmt2 = '剩下那一处，往往就是公众号推文、朋友圈照片这类“看着没什么”的场景——它们恰恰最容易出事。'; }
+    else if(score === 2){ cmt = '一半对，一半在边界上。'; cmt2 = '记住两句话：网上免费下载不等于免费使用；非营利使用不等于合理使用。'; }
+    else { cmt = '先别急着找图，先想来源。'; cmt2 = '作业展示、公众号推送都会把作品置于公开环境，未署名、未获授权，就有被认定为侵权的风险。'; }
+    document.getElementById('cmt').textContent = cmt;
+    document.getElementById('cmt2').textContent = cmt2;
+  }
+
+  document.getElementById('again').addEventListener('click', function(){
+    idx = 0; score = 0;
+    result.classList.remove('on');
+    qhead.style.display = '';
+    render();
+  });
+
+  render();
+
+  document.getElementById('top').addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
