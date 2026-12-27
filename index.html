@@ -287,6 +287,37 @@ figure.illus figcaption{font-size:11.5px;color:var(--ink3);margin-top:8px;text-a
   .flip-in{transition:none}
   .scroll-hint .chev::after{animation:none}
 }
+
+/* ===== 背景音乐开关 ===== */
+#bgm{
+  position:fixed;right:15px;bottom:20px;width:46px;height:46px;border-radius:50%;
+  background:#FFFCF5;border:1px solid rgba(240,96,63,.38);
+  box-shadow:0 8px 22px rgba(35,43,51,.14);
+  display:flex;align-items:center;justify-content:center;
+  z-index:80;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+#bgm:active{transform:scale(.94)}
+#bgm svg{width:21px;height:21px;display:block}
+#bgm .note{fill:#F0603F;opacity:.55;transition:opacity .25s}
+#bgm.on .note{opacity:1}
+#bgm .ring{
+  position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(240,96,63,.5);
+  opacity:0;transform:scale(.8);
+}
+#bgm.on .ring{animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{
+  0%{opacity:.55;transform:scale(1)}
+  70%{opacity:0;transform:scale(1.55)}
+  100%{opacity:0;transform:scale(1.55)}
+}
+#bgm-tip{
+  position:fixed;right:15px;bottom:74px;z-index:80;
+  background:rgba(35,43,51,.86);color:#fff;font-size:11.5px;letter-spacing:.04em;
+  padding:6px 10px;border-radius:100px;white-space:nowrap;
+  opacity:0;transform:translateY(6px);transition:.4s;pointer-events:none;
+}
+#bgm-tip.show{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -844,6 +875,51 @@ figure.illus figcaption{font-size:11.5px;color:var(--ink3);margin-top:8px;text-a
 
   document.getElementById('top').addEventListener('click', function(){
     window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+<div id="bgm-tip">点这里，开背景音乐</div>
+<button id="bgm" aria-label="背景音乐开关" title="背景音乐">
+  <span class="ring"></span>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path class="note" d="M9 18.2a2.6 2.6 0 1 1-1.6-2.4V7.1l8.6-2.1v9.1a2.6 2.6 0 1 1-1.6-2.4V3.9L9 5.6z"/>
+  </svg>
+</button>
+<audio id="bgm-audio" src="bgm.mp3" loop preload="auto"></audio>
+<script>
+(function(){
+  var btn = document.getElementById('bgm');
+  var tip = document.getElementById('bgm-tip');
+  var au  = document.getElementById('bgm-audio');
+  au.volume = 0.34;
+
+  function mark(on){ btn.classList.toggle('on', on); }
+  function play(){
+    var p = au.play();
+    if(p && p.catch){ p.then(function(){ mark(true); hideTip(); }).catch(function(){ mark(false); }); }
+    else { mark(true); }
+  }
+  function hideTip(){ tip.classList.remove('show'); }
+
+  // 首次进入：手机上浏览器会拦截自动播放，先试一次，失败就等用户第一次触摸/滚动
+  play();
+  setTimeout(function(){ if(au.paused){ tip.classList.add('show'); } }, 1200);
+
+  var once = function(){
+    if(au.paused){ play(); }
+    ['touchstart','click','scroll','keydown'].forEach(function(t){ window.removeEventListener(t, once); });
+    hideTip();
+  };
+  ['touchstart','click','scroll','keydown'].forEach(function(t){ window.addEventListener(t, once, {passive:true}); });
+
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(au.paused){ play(); } else { au.pause(); mark(false); }
+    hideTip();
+  });
+
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ au.pause(); mark(false); }
   });
 })();
 </script>
